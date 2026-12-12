@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Olavo Cavalcante Fotografias · Portfólio</title>
+    <meta name="description" content="Portfólio de fotografia de Olavo Cavalcante. Primeiro ensaio: Formatura da Laura, Direito, dezembro de 2026." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f4ef;
+        --bg-soft: #efe9e0;
+        --ink: #1c1a17;
+        --ink-soft: #5c564d;
+        --line: #ddd3c4;
+        --red: #a31621;
+        --red-soft: #f3e2e0;
+        --card: #fffdf9;
+        --shadow: 0 18px 45px rgba(28, 22, 15, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141210;
+          --bg-soft: #1d1a17;
+          --ink: #f2ede4;
+          --ink-soft: #b8b0a2;
+          --line: #37312a;
+          --red: #e4574f;
+          --red-soft: #33201e;
+          --card: #1e1b18;
+          --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      button { font: inherit; cursor: pointer; }
+      img { display: block; max-width: 100%; }
+      .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+      /* Navegação */
+      header.nav {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; padding: 10px 0;
+      }
+      .brand {
+        font-family: "Great Vibes", "Snell Roundhand", "Apple Chancery", "Segoe Script", cursive;
+        font-size: 1.9rem; line-height: 1; color: var(--ink);
+        text-decoration: none; padding: 6px 2px; white-space: nowrap;
+      }
+      .brand small {
+        font-family: "Manrope", sans-serif; font-size: 0.62rem; font-weight: 700;
+        letter-spacing: 0.32em; text-transform: uppercase; color: var(--red);
+        display: block; margin-top: 2px;
+      }
+      nav.links { display: flex; gap: 4px; }
+      nav.links a {
+        color: var(--ink-soft); text-decoration: none; font-weight: 600;
+        font-size: 0.92rem; padding: 10px 12px; border-radius: 999px;
+        min-height: 40px; display: inline-flex; align-items: center;
+      }
+      nav.links a:hover { color: var(--red); background: var(--red-soft); }
+
+      /* Capa */
+      .hero {
+        display: grid; grid-template-columns: 1.05fr 0.95fr;
+        gap: clamp(28px, 5vw, 72px); align-items: center;
+        padding: clamp(36px, 6vw, 84px) 0 clamp(40px, 6vw, 76px);
+      }
+      .hero .kicker {
+        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.34em;
+        text-transform: uppercase; color: var(--red); margin: 0 0 14px;
+      }
+      .hero h1 {
+        font-family: "Great Vibes", "Snell Roundhand", "Apple Chancery", "Segoe Script", cursive; font-weight: 400;
+        font-size: clamp(3.4rem, 9vw, 6.4rem); line-height: 1.04;
+        margin: 0;
+      }
+      .hero h1 .fotografias {
+        display: block; font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.5rem, 3.4vw, 2.3rem); letter-spacing: 0.42em;
+        text-transform: uppercase; margin-top: 10px; color: var(--ink-soft);
+      }
+      .hero .rule { width: 72px; height: 2px; background: var(--red); margin: 30px 0 22px; border: 0; }
+      .hero p.lead {
+        font-family: "Cormorant Garamond", serif; font-size: clamp(1.3rem, 2.6vw, 1.65rem);
+        line-height: 1.45; margin: 0; max-width: 34ch; color: var(--ink);
+      }
+      .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 48px; padding: 12px 24px; border-radius: 999px;
+        font-weight: 700; font-size: 0.95rem; text-decoration: none;
+        border: 1px solid var(--ink); transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+      }
+      .btn-solid { background: var(--ink); color: var(--bg); }
+      .btn-solid:hover { background: var(--red); border-color: var(--red); color: #fff; }
+      .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--red); color: var(--red); }
+      .hero figure { margin: 0; }
+      .hero .frame {
+        background: var(--card); padding: clamp(10px, 1.6vw, 16px);
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .hero .frame img { width: 100%; height: auto; }
+      .hero figcaption {
+        display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        padding-top: 12px; font-size: 0.85rem; color: var(--ink-soft);
+      }
+      .hero figcaption strong { color: var(--ink); font-family: "Cormorant Garamond", serif; font-size: 1.05rem; }
+
+      /* Seções */
+      section { padding: clamp(40px, 6vw, 72px) 0; }
+      section + section { border-top: 1px solid var(--line); }
+      .section-head { max-width: 720px; margin-bottom: 30px; }
+      .section-head .kicker {
+        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.34em;
+        text-transform: uppercase; color: var(--red); margin: 0 0 10px;
+      }
+      .section-head h2 {
+        font-family: "Cormorant Garamond", serif; font-weight: 500;
+        font-size: clamp(2.2rem, 5.5vw, 3.6rem); line-height: 1.08; margin: 0;
+      }
+      .section-head h2 em { font-family: "Great Vibes", "Snell Roundhand", "Apple Chancery", "Segoe Script", cursive; font-style: normal; font-size: 1.18em; color: var(--red); }
+      .section-head p { color: var(--ink-soft); margin: 16px 0 0; font-size: 1.02rem; }
+      .meta-row {
+        display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px;
+        font-size: 0.88rem; color: var(--ink-soft);
+      }
+      .meta-row span strong { color: var(--ink); }
+
+      /* Filtros */
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+      .filters button {
+        min-height: 44px; padding: 10px 20px; border-radius: 999px;
+        border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
+        font-weight: 600; font-size: 0.92rem;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+      .filters button:hover { border-color: var(--red); color: var(--red); }
+      .filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+      .filters button .count { opacity: 0.65; font-weight: 500; margin-left: 4px; }
+
+      /* Galeria */
+      .gallery { columns: 3; column-gap: 18px; }
+      .photo {
+        break-inside: avoid; margin: 0 0 18px; padding: 0; width: 100%;
+        background: var(--card); border: 1px solid var(--line);
+        text-align: left; color: inherit; display: block;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .photo:hover, .photo:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow); outline: none; }
+      .photo:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+      .photo img { width: 100%; height: auto; }
+      .photo .caption {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+        padding: 12px 14px 14px;
+      }
+      .photo .caption .title { font-family: "Cormorant Garamond", serif; font-size: 1.18rem; font-weight: 600; line-height: 1.2; }
+      .photo .caption .num { font-size: 0.78rem; color: var(--ink-soft); letter-spacing: 0.14em; white-space: nowrap; }
+      .photo[hidden] { display: none; }
+      .gallery-note { color: var(--ink-soft); font-size: 0.9rem; margin-top: 8px; }
+
+      /* Sobre e contato */
+      .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+      .about-grid p { margin: 0 0 16px; color: var(--ink-soft); font-size: 1.02rem; }
+      .about-grid p strong { color: var(--ink); }
+      .signature { font-family: "Great Vibes", "Snell Roundhand", "Apple Chancery", "Segoe Script", cursive; font-size: 2.6rem; line-height: 1.1; color: var(--ink); margin-top: 8px; }
+      .contact-card {
+        background: var(--bg-soft); border: 1px solid var(--line);
+        padding: clamp(24px, 4vw, 40px);
+      }
+      .contact-card h3 { font-family: "Cormorant Garamond", serif; font-size: 1.7rem; font-weight: 600; margin: 0 0 8px; }
+      .contact-card p { color: var(--ink-soft); margin: 0 0 20px; }
+      .handle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+      .handle {
+        font-family: "Cormorant Garamond", serif; font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 600; color: var(--red);
+      }
+      .copy-btn {
+        min-height: 44px; padding: 10px 20px; border-radius: 999px;
+        border: 1px solid var(--ink); background: var(--ink); color: var(--bg);
+        font-weight: 700; font-size: 0.9rem;
+      }
+      .copy-btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+      .copy-feedback { font-size: 0.9rem; color: var(--red); font-weight: 600; min-height: 1.4em; margin: 12px 0 0; }
+
+      footer {
+        border-top: 1px solid var(--line); padding: 30px 0 44px;
+        display: flex; flex-wrap: wrap; gap: 10px 24px;
+        align-items: center; justify-content: space-between;
+        color: var(--ink-soft); font-size: 0.9rem;
+      }
+      footer .foot-brand { font-family: "Great Vibes", "Snell Roundhand", "Apple Chancery", "Segoe Script", cursive; font-size: 1.7rem; color: var(--ink); }
+
+      /* Ampliação */
+      .lightbox {
+        position: fixed; inset: 0; z-index: 100; display: none;
+        background: #100e0d; color: #f2ede4;
+        flex-direction: column;
+        padding: max(env(safe-area-inset-top, 0px), 12px) 16px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px), 16px);
+      }
+      .lightbox.open { display: flex; }
+      .lb-top {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 6px 2px 12px;
+      }
+      .lb-counter { font-size: 0.9rem; letter-spacing: 0.18em; color: #cbbfa9; }
+      .lb-close, .lb-nav {
+        min-width: 48px; min-height: 48px; border-radius: 999px;
+        border: 1px solid rgba(242, 237, 228, 0.35); background: transparent;
+        color: #f2ede4; font-size: 1.25rem; line-height: 1;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .lb-close:hover, .lb-nav:hover { border-color: #e4574f; color: #e4574f; }
+      .lb-stage {
+        flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+        position: relative; width: 100%;
+      }
+      .lb-nav {
+        position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+        background: rgba(16, 14, 13, 0.72);
+      }
+      #lbPrev { left: 2px; }
+      #lbNext { right: 2px; }
+      .lb-stage img {
+        max-width: min(100%, 980px); max-height: 100%; width: auto; height: auto;
+        object-fit: contain; box-shadow: 0 24px 70px rgba(0,0,0,0.6);
+      }
+      .lb-caption { text-align: center; padding: 16px 8px 4px; }
+      .lb-caption .lb-title { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 600; }
+      .lb-caption .lb-sub { color: #cbbfa9; font-size: 0.9rem; margin-top: 2px; }
+
+      @media (max-width: 900px) {
+        .hero { grid-template-columns: 1fr; }
+        .hero figure { max-width: 480px; }
+        .about-grid { grid-template-columns: 1fr; }
+        .gallery { columns: 2; }
+      }
+      @media (max-width: 560px) {
+        .wrap { width: calc(100% - 32px); }
+        nav.links { gap: 0; }
+        nav.links a { padding: 10px 7px; font-size: 0.85rem; }
+        .brand { font-size: 1.28rem; }
+        .brand small { font-size: 0.52rem; letter-spacing: 0.26em; }
+        .gallery { column-gap: 12px; }
+        .photo { margin-bottom: 12px; }
+        .photo .caption { padding: 10px 10px 12px; }
+        .photo .caption .title { font-size: 1.02rem; }
+        .lb-nav { min-width: 44px; min-height: 44px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#inicio">Olavo Cavalcante<small>Fotografias</small></a>
+        <nav class="links" aria-label="Seções do portfólio">
+          <a href="#ensaio">Ensaio</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" id="inicio">
+      <div class="hero">
+        <div>
+          <p class="kicker">Portfólio de fotografia</p>
+          <h1>Olavo Cavalcante<span class="fotografias">Fotografias</span></h1>
+          <hr class="rule" />
+          <p class="lead">Retratos, família e os momentos que merecem ficar guardados com calma e luz.</p>
+          <div class="actions">
+            <a class="btn btn-solid" href="#ensaio">Ver o ensaio</a>
+            <a class="btn btn-ghost" href="#contato">Contato</a>
+          </div>
+        </div>
+        <figure>
+          <div class="frame">
+            <img src="laura-formatura-01.jpg" alt="Laura sentada, de beca preta, sorrindo para a câmera em fundo escuro de estúdio" width="1036" height="1519" fetchpriority="high" />
+            <figcaption>
+              <strong>Formatura da Laura</strong>
+              <span>Direito · dezembro de 2026</span>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+
+      <section id="ensaio" aria-labelledby="ensaio-titulo">
+        <div class="section-head">
+          <p class="kicker">Ensaio 01</p>
+          <h2 id="ensaio-titulo">Formatura da <em>Laura</em></h2>
+          <p>O primeiro ensaio deste portfólio registra a formatura em Direito da Laura, filha do fotógrafo. Entre o capelo, o anel de formatura e os abraços da família, fica o registro de uma conquista construída a muitas mãos.</p>
+          <div class="meta-row">
+            <span><strong>Curso</strong> · Direito</span>
+            <span><strong>Data</strong> · dezembro de 2026</span>
+            <span><strong>Fotografias</strong> · 14</span>
+            <span><strong>Crédito</strong> · Olavo Cavalcante Fotografias</span>
+          </div>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtrar fotografias do ensaio">
+          <button type="button" data-filter="todas" aria-pressed="true">Todas<span class="count">14</span></button>
+          <button type="button" data-filter="retratos" aria-pressed="false">Retratos<span class="count">2</span></button>
+          <button type="button" data-filter="familia" aria-pressed="false">Família<span class="count">9</span></button>
+          <button type="button" data-filter="detalhes" aria-pressed="false">Detalhes<span class="count">3</span></button>
+        </div>
+
+        <div class="gallery" id="gallery">
+          <button type="button" class="photo" data-cat="familia" data-title="O abraço" aria-label="Ampliar fotografia: O abraço">
+            <img src="laura-formatura-02.jpg" alt="Laura de capelo e blusa vermelha abraçada, encostando a cabeça no ombro dele e sorrindo para a câmera" width="1035" height="1520" loading="lazy" />
+            <span class="caption"><span class="title">O abraço</span><span class="num">01 / 14</span></span>
+          </button>
+          <button type="button" class="photo" data-cat="detalhes" data-title="O anel" aria-label="Ampliar fotografia: O anel">
+            <img src="laura-formatura-03.jpg" alt="Detalhe das mãos de Laura com unhas vermelhas e o anel de formatura com pedra vermelha" width="1551" height="1014" loading="lazy" />
+            <span class="caption"><span class="title">O anel</span><span class="num">02 / 14</span></span>
+          </button>
+          <button type="button" class="photo" data-cat="familia" data-title="O beijo do pai" aria-label="Ampliar fotografia: O beijo do pai">
+            <img src="laura-formatura-04.jpg" alt="Olavo beijando a testa de Laura, de capelo e blusa vermelha, de olhos fechados e sorrindo" width="1055" height="1490" loading="lazy" />
+            <span class="caption"><span class="title">O beijo do pai</span><span class="num">03 / 14</span></span>
+          </button>
+          <button type="button" class="photo" data-cat="retratos" data-title="Laura" aria-label="Ampliar fotografia: Laura">
+            <img src="laura-formatura-01.jpg" alt="Laura sentada, de beca preta, sorrindo para a câmera em fundo escuro de estúdio" width="1036" height="1519" loading="lazy" />
+            <span class="caption"><span class="title">Laura</span><span class="num">04 / 14</span></span>
+          </button>
+          <button type="button" class="photo" data-cat="detalhes" data-title="Mãos dadas" aria-label="Ampliar fotografia: Mãos dadas">
+            <img src="laura-formatura-06.jpg" alt="Detalhe das mãos de Laura, com o anel de formatura, segurando as mãos dele" width="1561" height="1008" loading="lazy" />
+            <span class="caption"><span class="title">Mãos dadas</span><span class="num">05 / 14</span></span>
+          </button>
+          <button type="button" class="photo" data-cat="detalhes" data-title="O capelo" aria-label="Ampliar fotografia: O capelo">
+            <img src="laura-formatura-07.jpg" alt="Laura de beca com faixa vermelha segurando o capelo diante do rosto, com o anel em destaque" width="1582" height="994" loading="lazy" />
+            <span class="caption"><span class="title">O capelo</span><span class="num">06 / 14</span></span>
+          </button>
+          <button type="button" class="photo" data-cat="familia" data-title="Cumplicidade" aria-label="Ampliar fotografia: Cumplicidade">
+            <img src="laura-formatura-08.jpg" alt="Laura de capelo e blusa vermelha abraçada a ele, os dois se olhando de perto" width="1035" height="1519" loading="lazy" />
+            <span class="caption"><span class="title">Cumplicidade</span><span class="num">07 / 14</span></span>
+          </button>
+          <button type="button" class="photo" data-cat="familia" data-title="Pai e filha" aria-label="Ampliar fotografia: Pai e filha">
+            <img src="laura-formatura-09.jpg" alt="Laura de capelo e blusa vermelha à frente, com o pai logo atrás, os dois sorrindo para a câmera" width="1402" height="1122" loading="lazy" />
+            <span class="caption"><span class="title">Pai e filha</span><span class="num">08 / 14</span></span>
+          </button>
+          <button type="button" class="photo" data-cat="familia" data-title="O capelo, pelas mãos do pai" aria-label="Ampliar fotografia: O capelo, pelas mãos do pai">
+            <img src="laura-formatura-10.jpg" alt="Olavo colocando o capelo na cabeça de Laura, que sorri segurando a mão dele" width="1031" height="1526" loading="lazy" />
+            <span class="caption"><span class="title">O capelo, pelas mãos do pai</span><span class="num">09 / 14</span></span>
+          </button>
+          <button type="button" class="photo" data-cat="retratos" data-title="O diploma" aria-label="Ampliar fotografia: O diploma">
+            <img src="laura-formatura-11.jpg" alt="Laura de beca e capelo estendendo o canudo do diploma em direção à câmera" width="1536" height="1024" loading="lazy" />
+            <span class="caption"><span class="title">O diploma</span><span class="num">10 / 14</span></span>
+          </button>
+          <button type="button" class="photo" data-cat="familia" data-title="Carinho" aria-label="Ampliar fotografia: Carinho">
+            <img src="laura-formatura-12.jpg" alt="Ele beijando a testa de Laura, de capelo e blusa vermelha, de mãos dadas" width="1402" height="1122" loading="lazy" />
+            <span class="caption"><span class="title">Carinho</span><span class="num">11 / 14</span></span>
+          </button>
+          <button type="button" class="photo" data-cat="familia" data-title="Família, em preto e branco" aria-label="Ampliar fotografia: Família, em preto e branco">
+            <img src="laura-formatura-13.jpg" alt="Retrato de família em preto e branco: Laura sentada entre o pai e ele, em estúdio" width="1036" height="1518" loading="lazy" />
+            <span class="caption"><span class="title">Família, em preto e branco</span><span class="num">12 / 14</span></span>
+          </button>
+          <button type="button" class="photo" data-cat="familia" data-title="Orgulho de pai" aria-label="Ampliar fotografia: Orgulho de pai">
+            <img src="laura-formatura-14.jpg" alt="Laura de capelo e blusa vermelha e o pai se olhando, segurando juntos o canudo do diploma" width="941" height="1672" loading="lazy" />
+            <span class="caption"><span class="title">Orgulho de pai</span><span class="num">13 / 14</span></span>
+          </button>
+          <button type="button" class="photo" data-cat="familia" data-title="Beijo na testa" aria-label="Ampliar fotografia: Beijo na testa">
+            <img src="laura-formatura-15.jpg" alt="O pai beijando a testa de Laura, de capelo e blusa vermelha, segurando o canudo do diploma" width="941" height="1672" loading="lazy" />
+            <span class="caption"><span class="title">Beijo na testa</span><span class="num">14 / 14</span></span>
+          </button>
+        </div>
+        <p class="gallery-note">Toque em uma fotografia para ver ampliada. Novos ensaios serão acrescentados a esta página.</p>
+      </section>
+
+      <section id="sobre" aria-labelledby="sobre-titulo">
+        <div class="section-head">
+          <p class="kicker">Sobre</p>
+          <h2 id="sobre-titulo">Um olhar <em>sem pressa</em></h2>
+        </div>
+        <div class="about-grid">
+          <div>
+            <p><strong>Olavo Cavalcante Fotografias</strong> é a marca de fotografia de Olavo Cavalcante. Este portfólio reúne seus ensaios, começando pelo registro em família da formatura da Laura.</p>
+            <p>Este portfólio começa pelo ensaio mais importante: a formatura em Direito da Laura, sua filha, em dezembro de 2026. A página vai crescer ensaio a ensaio, no ritmo das próximas histórias.</p>
+            <div class="signature">Olavo Cavalcante</div>
+          </div>
+          <div class="contact-card" id="contato">
+            <h3>Contato</h3>
+            <p>Para acompanhar os próximos ensaios e falar com o fotógrafo, o caminho é o Instagram.</p>
+            <div class="handle-row">
+              <span class="handle">@olavocavalcante</span>
+              <button type="button" class="copy-btn" id="copyHandle">Copiar @</button>
+            </div>
+            <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <span class="foot-brand">Olavo Cavalcante Fotografias</span>
+      <span>Formatura da Laura · Direito · dezembro de 2026</span>
+      <span>Instagram @olavocavalcante</span>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia ampliada">
+      <div class="lb-top">
+        <span class="lb-counter" id="lbCounter">1 / 14</span>
+        <button type="button" class="lb-close" id="lbClose" aria-label="Fechar ampliação">×</button>
+      </div>
+      <div class="lb-stage">
+        <button type="button" class="lb-nav" id="lbPrev" aria-label="Fotografia anterior">‹</button>
+        <img id="lbImg" src="laura-formatura-02.jpg" alt="" />
+        <button type="button" class="lb-nav" id="lbNext" aria-label="Próxima fotografia">›</button>
+      </div>
+      <div class="lb-caption">
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-sub">Formatura da Laura · Olavo Cavalcante Fotografias</div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var photos = Array.prototype.slice.call(document.querySelectorAll(".photo"));
+        var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filters button"));
+        var lightbox = document.getElementById("lightbox");
+        var lbImg = document.getElementById("lbImg");
+        var lbTitle = document.getElementById("lbTitle");
+        var lbCounter = document.getElementById("lbCounter");
+        var visible = photos.slice();
+        var current = 0;
+        var lastFocus = null;
+
+        filterButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var filter = btn.getAttribute("data-filter");
+            filterButtons.forEach(function (b) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+            visible = [];
+            photos.forEach(function (photo) {
+              var show = filter === "todas" || photo.getAttribute("data-cat") === filter;
+              photo.hidden = !show;
+              if (show) visible.push(photo);
+            });
+          });
+        });
+
+        function show(index) {
+          current = (index + visible.length) % visible.length;
+          var photo = visible[current];
+          var img = photo.querySelector("img");
+          lbImg.src = img.getAttribute("src");
+          lbImg.alt = img.getAttribute("alt");
+          lbTitle.textContent = photo.getAttribute("data-title");
+          lbCounter.textContent = (current + 1) + " / " + visible.length;
+        }
+
+        function open(photo) {
+          lastFocus = photo;
+          show(visible.indexOf(photo));
+          lightbox.classList.add("open");
+          document.body.style.overflow = "hidden";
+          document.getElementById("lbClose").focus();
+        }
+
+        function close() {
+          lightbox.classList.remove("open");
+          document.body.style.overflow = "";
+          if (lastFocus) lastFocus.focus();
+        }
+
+        photos.forEach(function (photo) {
+          photo.addEventListener("click", function () { open(photo); });
+        });
+        document.getElementById("lbClose").addEventListener("click", close);
+        document.getElementById("lbPrev").addEventListener("click", function () { show(current - 1); });
+        document.getElementById("lbNext").addEventListener("click", function () { show(current + 1); });
+        lightbox.addEventListener("click", function (event) {
+          if (event.target === lightbox) close();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (!lightbox.classList.contains("open")) return;
+          if (event.key === "Escape") close();
+          if (event.key === "ArrowLeft") show(current - 1);
+          if (event.key === "ArrowRight") show(current + 1);
+        });
+
+        var touchX = null;
+        lightbox.addEventListener("touchstart", function (event) {
+          touchX = event.changedTouches[0].clientX;
+        }, { passive: true });
+        lightbox.addEventListener("touchend", function (event) {
+          if (touchX === null) return;
+          var delta = event.changedTouches[0].clientX - touchX;
+          if (Math.abs(delta) > 48) show(current + (delta < 0 ? 1 : -1));
+          touchX = null;
+        }, { passive: true });
+
+        var copyBtn = document.getElementById("copyHandle");
+        var feedback = document.getElementById("copyFeedback");
+        copyBtn.addEventListener("click", function () {
+          var handle = "@olavocavalcante";
+          function done() { feedback.textContent = "Copiado: " + handle; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(handle).then(done, function () {
+              feedback.textContent = handle;
+            });
+          } else {
+            feedback.textContent = handle;
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
