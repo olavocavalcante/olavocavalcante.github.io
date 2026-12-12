@@ -184,6 +184,33 @@
       .photo[hidden] { display: none; }
       .gallery-note { color: var(--ink-soft); font-size: 0.9rem; margin-top: 8px; }
 
+      /* Vídeo do ensaio */
+      .video-feature {
+        display: grid; grid-template-columns: minmax(0, 400px) 1fr;
+        gap: clamp(28px, 5vw, 64px); align-items: center;
+        margin-top: clamp(36px, 5vw, 56px);
+      }
+      .video-frame {
+        background: var(--card); padding: clamp(10px, 1.6vw, 16px);
+        border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .video-frame video { display: block; width: 100%; height: auto; background: #100e0d; }
+      .video-text .kicker {
+        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.34em;
+        text-transform: uppercase; color: var(--red); margin: 0 0 10px;
+      }
+      .video-text h3 {
+        font-family: "Cormorant Garamond", serif; font-weight: 500;
+        font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; margin: 0;
+      }
+      .video-text h3 em { font-family: "Great Vibes", "Snell Roundhand", "Apple Chancery", "Segoe Script", cursive; font-style: normal; font-size: 1.18em; color: var(--red); }
+      .video-text p { color: var(--ink-soft); margin: 16px 0 0; font-size: 1.02rem; max-width: 52ch; }
+      .video-text blockquote {
+        font-family: "Cormorant Garamond", serif; font-style: italic;
+        font-size: clamp(1.25rem, 2.6vw, 1.55rem); line-height: 1.45;
+        margin: 22px 0 0; color: var(--ink); max-width: 38ch;
+      }
+
       /* Sobre e contato */
       .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
       .about-grid p { margin: 0 0 16px; color: var(--ink-soft); font-size: 1.02rem; }
@@ -259,6 +286,8 @@
         .hero figure { max-width: 480px; }
         .about-grid { grid-template-columns: 1fr; }
         .gallery { columns: 2; }
+        .video-feature { grid-template-columns: 1fr; }
+        .video-frame { max-width: 400px; }
       }
       @media (max-width: 560px) {
         .wrap { width: calc(100% - 32px); }
@@ -317,14 +346,15 @@
           <div class="meta-row">
             <span><strong>Curso</strong> · Direito</span>
             <span><strong>Data</strong> · dezembro de 2026</span>
-            <span><strong>Fotografias</strong> · 14</span>
+            <span><strong>Fotografias</strong> · 15</span>
+            <span><strong>Vídeo</strong> · 1</span>
             <span><strong>Crédito</strong> · Olavo Cavalcante Fotografias</span>
           </div>
         </div>
 
         <div class="filters" role="group" aria-label="Filtrar fotografias do ensaio">
-          <button type="button" data-filter="todas" aria-pressed="true">Todas<span class="count">14</span></button>
-          <button type="button" data-filter="retratos" aria-pressed="false">Retratos<span class="count">2</span></button>
+          <button type="button" data-filter="todas" aria-pressed="true">Todas<span class="count">15</span></button>
+          <button type="button" data-filter="retratos" aria-pressed="false">Retratos<span class="count">3</span></button>
           <button type="button" data-filter="familia" aria-pressed="false">Família<span class="count">9</span></button>
           <button type="button" data-filter="detalhes" aria-pressed="false">Detalhes<span class="count">3</span></button>
         </div>
@@ -332,62 +362,78 @@
         <div class="gallery" id="gallery">
           <button type="button" class="photo" data-cat="familia" data-title="O abraço" aria-label="Ampliar fotografia: O abraço">
             <img src="laura-formatura-02.jpg" alt="Laura de capelo e blusa vermelha abraçada, encostando a cabeça no ombro dele e sorrindo para a câmera" width="1035" height="1520" loading="lazy" />
-            <span class="caption"><span class="title">O abraço</span><span class="num">01 / 14</span></span>
+            <span class="caption"><span class="title">O abraço</span><span class="num">01 / 15</span></span>
           </button>
           <button type="button" class="photo" data-cat="detalhes" data-title="O anel" aria-label="Ampliar fotografia: O anel">
             <img src="laura-formatura-03.jpg" alt="Detalhe das mãos de Laura com unhas vermelhas e o anel de formatura com pedra vermelha" width="1551" height="1014" loading="lazy" />
-            <span class="caption"><span class="title">O anel</span><span class="num">02 / 14</span></span>
+            <span class="caption"><span class="title">O anel</span><span class="num">02 / 15</span></span>
           </button>
           <button type="button" class="photo" data-cat="familia" data-title="O beijo do pai" aria-label="Ampliar fotografia: O beijo do pai">
             <img src="laura-formatura-04.jpg" alt="Olavo beijando a testa de Laura, de capelo e blusa vermelha, de olhos fechados e sorrindo" width="1055" height="1490" loading="lazy" />
-            <span class="caption"><span class="title">O beijo do pai</span><span class="num">03 / 14</span></span>
+            <span class="caption"><span class="title">O beijo do pai</span><span class="num">03 / 15</span></span>
           </button>
           <button type="button" class="photo" data-cat="retratos" data-title="Laura" aria-label="Ampliar fotografia: Laura">
             <img src="laura-formatura-01.jpg" alt="Laura sentada, de beca preta, sorrindo para a câmera em fundo escuro de estúdio" width="1036" height="1519" loading="lazy" />
-            <span class="caption"><span class="title">Laura</span><span class="num">04 / 14</span></span>
+            <span class="caption"><span class="title">Laura</span><span class="num">04 / 15</span></span>
           </button>
           <button type="button" class="photo" data-cat="detalhes" data-title="Mãos dadas" aria-label="Ampliar fotografia: Mãos dadas">
             <img src="laura-formatura-06.jpg" alt="Detalhe das mãos de Laura, com o anel de formatura, segurando as mãos dele" width="1561" height="1008" loading="lazy" />
-            <span class="caption"><span class="title">Mãos dadas</span><span class="num">05 / 14</span></span>
+            <span class="caption"><span class="title">Mãos dadas</span><span class="num">05 / 15</span></span>
           </button>
           <button type="button" class="photo" data-cat="detalhes" data-title="O capelo" aria-label="Ampliar fotografia: O capelo">
             <img src="laura-formatura-07.jpg" alt="Laura de beca com faixa vermelha segurando o capelo diante do rosto, com o anel em destaque" width="1582" height="994" loading="lazy" />
-            <span class="caption"><span class="title">O capelo</span><span class="num">06 / 14</span></span>
+            <span class="caption"><span class="title">O capelo</span><span class="num">06 / 15</span></span>
           </button>
           <button type="button" class="photo" data-cat="familia" data-title="Cumplicidade" aria-label="Ampliar fotografia: Cumplicidade">
             <img src="laura-formatura-08.jpg" alt="Laura de capelo e blusa vermelha abraçada a ele, os dois se olhando de perto" width="1035" height="1519" loading="lazy" />
-            <span class="caption"><span class="title">Cumplicidade</span><span class="num">07 / 14</span></span>
+            <span class="caption"><span class="title">Cumplicidade</span><span class="num">07 / 15</span></span>
           </button>
           <button type="button" class="photo" data-cat="familia" data-title="Pai e filha" aria-label="Ampliar fotografia: Pai e filha">
             <img src="laura-formatura-09.jpg" alt="Laura de capelo e blusa vermelha à frente, com o pai logo atrás, os dois sorrindo para a câmera" width="1402" height="1122" loading="lazy" />
-            <span class="caption"><span class="title">Pai e filha</span><span class="num">08 / 14</span></span>
+            <span class="caption"><span class="title">Pai e filha</span><span class="num">08 / 15</span></span>
           </button>
           <button type="button" class="photo" data-cat="familia" data-title="O capelo, pelas mãos do pai" aria-label="Ampliar fotografia: O capelo, pelas mãos do pai">
             <img src="laura-formatura-10.jpg" alt="Olavo colocando o capelo na cabeça de Laura, que sorri segurando a mão dele" width="1031" height="1526" loading="lazy" />
-            <span class="caption"><span class="title">O capelo, pelas mãos do pai</span><span class="num">09 / 14</span></span>
+            <span class="caption"><span class="title">O capelo, pelas mãos do pai</span><span class="num">09 / 15</span></span>
           </button>
           <button type="button" class="photo" data-cat="retratos" data-title="O diploma" aria-label="Ampliar fotografia: O diploma">
             <img src="laura-formatura-11.jpg" alt="Laura de beca e capelo estendendo o canudo do diploma em direção à câmera" width="1536" height="1024" loading="lazy" />
-            <span class="caption"><span class="title">O diploma</span><span class="num">10 / 14</span></span>
+            <span class="caption"><span class="title">O diploma</span><span class="num">10 / 15</span></span>
           </button>
           <button type="button" class="photo" data-cat="familia" data-title="Carinho" aria-label="Ampliar fotografia: Carinho">
             <img src="laura-formatura-12.jpg" alt="Ele beijando a testa de Laura, de capelo e blusa vermelha, de mãos dadas" width="1402" height="1122" loading="lazy" />
-            <span class="caption"><span class="title">Carinho</span><span class="num">11 / 14</span></span>
+            <span class="caption"><span class="title">Carinho</span><span class="num">11 / 15</span></span>
           </button>
           <button type="button" class="photo" data-cat="familia" data-title="Família, em preto e branco" aria-label="Ampliar fotografia: Família, em preto e branco">
             <img src="laura-formatura-13.jpg" alt="Retrato de família em preto e branco: Laura sentada entre o pai e ele, em estúdio" width="1036" height="1518" loading="lazy" />
-            <span class="caption"><span class="title">Família, em preto e branco</span><span class="num">12 / 14</span></span>
+            <span class="caption"><span class="title">Família, em preto e branco</span><span class="num">12 / 15</span></span>
           </button>
           <button type="button" class="photo" data-cat="familia" data-title="Orgulho de pai" aria-label="Ampliar fotografia: Orgulho de pai">
             <img src="laura-formatura-14.jpg" alt="Laura de capelo e blusa vermelha e o pai se olhando, segurando juntos o canudo do diploma" width="941" height="1672" loading="lazy" />
-            <span class="caption"><span class="title">Orgulho de pai</span><span class="num">13 / 14</span></span>
+            <span class="caption"><span class="title">Orgulho de pai</span><span class="num">13 / 15</span></span>
           </button>
           <button type="button" class="photo" data-cat="familia" data-title="Beijo na testa" aria-label="Ampliar fotografia: Beijo na testa">
             <img src="laura-formatura-15.jpg" alt="O pai beijando a testa de Laura, de capelo e blusa vermelha, segurando o canudo do diploma" width="941" height="1672" loading="lazy" />
-            <span class="caption"><span class="title">Beijo na testa</span><span class="num">14 / 14</span></span>
+            <span class="caption"><span class="title">Beijo na testa</span><span class="num">14 / 15</span></span>
+          </button>
+          <button type="button" class="photo" data-cat="retratos" data-title="Há sonhos que, depois de tantas lutas silenciosas, finalmente ganham forma, luz e realidade." aria-label="Ampliar fotografia: Há sonhos que, depois de tantas lutas silenciosas, finalmente ganham forma, luz e realidade.">
+            <img src="laura-formatura-16.jpg" alt="Laura em silhueta, sentada num banco diante de uma cortina iluminada pelo sol, segurando o capelo, ao lado do texto: Há sonhos que, depois de tantas lutas silenciosas, finalmente ganham forma, luz e realidade." width="941" height="1672" loading="lazy" />
+            <span class="caption"><span class="title">Há sonhos que, depois de tantas lutas silenciosas, finalmente ganham forma, luz e realidade.</span><span class="num">15 / 15</span></span>
           </button>
         </div>
         <p class="gallery-note">Toque em uma fotografia para ver ampliada. Novos ensaios serão acrescentados a esta página.</p>
+
+        <div class="video-feature">
+          <div class="video-frame">
+            <video src="laura-video.mp4" poster="laura-formatura-17.jpg" width="720" height="1220" controls playsinline preload="metadata" aria-label="Vídeo-cartaz: Conclusão do curso de Direito, Laura, advogada"></video>
+          </div>
+          <div class="video-text">
+            <p class="kicker">Vídeo do ensaio</p>
+            <h3>Laura, <em>advogada</em></h3>
+            <p>O vídeo-cartaz que fecha o ensaio celebra a conclusão do curso de Direito da Laura.</p>
+            <blockquote>“Com orgulho e emoção, celebramos a conclusão do curso de Direito da Laura. Uma trajetória de dedicação, estudo e persistência que hoje se transforma em uma grande conquista: a formação no Direito e o início de uma nova caminhada como Advogada.”</blockquote>
+          </div>
+        </div>
       </section>
 
       <section id="sobre" aria-labelledby="sobre-titulo">
@@ -422,7 +468,7 @@
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia ampliada">
       <div class="lb-top">
-        <span class="lb-counter" id="lbCounter">1 / 14</span>
+        <span class="lb-counter" id="lbCounter">1 / 15</span>
         <button type="button" class="lb-close" id="lbClose" aria-label="Fechar ampliação">×</button>
       </div>
       <div class="lb-stage">
